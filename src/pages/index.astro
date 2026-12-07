@@ -1,74 +1,227 @@
 ---
-/*
- * TEMPORARY (stage 2): a specimen of the design system so it can be reviewed.
- * Replaced by the real home page in stage 3.
- */
+import { getEntry, render } from 'astro:content';
 import ArtSlot from '../components/ArtSlot.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Ornament from '../components/Ornament.astro';
 import Base from '../layouts/Base.astro';
+import { getLink } from '../lib/links';
+import { withBase } from '../lib/url';
+
+const home = await getEntry('pages', 'home');
+if (!home) throw new Error('src/content/pages/home.md is missing');
+const { Content } = await render(home);
+
+const itch = await getLink('itch');
+const elsewhere = await Promise.all(
+  (['discord', 'patreon', 'bluesky'] as const).map(async (id) => ({ id, ...(await getLink(id)) })),
+);
+const translation = await getLink('translation-pt');
+
+const sections = [
+  { href: '/rules/', title: 'Rules', text: 'The whole system, one page per chapter, with a link on every heading.' },
+  { href: '/downloads/', title: 'Downloads', text: 'The rulebooks, character sheets and art pack, all from itch.io.' },
+  { href: '/gallery/', title: 'Gallery', text: 'Art from the game, in one place.' },
+  { href: '/status/', title: 'Status', text: 'What is released and what is still being written.' },
+];
 ---
-<Base title="Design specimen">
+<Base>
   <div class="wrap">
-    <header class="page-head">
-      <p class="eyebrow">Design specimen &middot; temporary</p>
-      <h1>The ink is still wet</h1>
-      <p class="lede">
-        Headings, body text, buttons, cards and placeholders, shown together so the look can be judged before
-        the real pages arrive.
-      </p>
-    </header>
-
-    <div class="notice" role="note">
-      <strong>Placeholder text.</strong>
-      <span>Everything written here is filler in the spirit of the game, not the creator's rules.</span>
-    </div>
-
-    <p class="actions">
-      <a class="btn btn--primary" href="#specimen">Primary action</a>
-      <a class="btn" href="#specimen">Secondary action</a>
-    </p>
-
-    <Ornament />
-
-    <article class="prose" id="specimen">
-      <h2>Second-level heading</h2>
-      <p>
-        The torch gutters. Somewhere below, water drips on stone with the patience of something that has never
-        needed to hurry. You count your rations twice, and the second count is lower than the first. This is
-        body text at a comfortable length, with an <a href="#specimen">inline link</a> and some <strong>bold emphasis</strong> and <em>italic voice</em>.
-      </p>
-      <h3>Third-level heading</h3>
-      <ul>
-        <li>A list item about the weight of iron.</li>
-        <li>A second item, concerning hunger.</li>
-        <li>A third, which nobody wished to write down.</li>
-      </ul>
-      <blockquote>“Do not trust the warmth of the lower halls.” — scratched into a door</blockquote>
-      <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th>Roll</th><th>Result</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>The lantern goes out.</td></tr>
-          <tr><td>2–3</td><td>A sound from the dark, then nothing.</td></tr>
-          <tr><td>4–6</td><td>You press on, unharmed for now.</td></tr>
-        </tbody>
-      </table>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">Unofficial companion site</p>
+        <h1 id="hero-title">{home.data.title}</h1>
+        {home.data.tagline && <p class="hero__tagline">{home.data.tagline}</p>}
+        {
+          home.data.placeholder && (
+            <div class="notice" role="note">
+              <strong>Placeholder text.</strong>
+              <span>This introduction is filler until the creator writes the real one.</span>
+            </div>
+          )
+        }
+        <div class="hero__pitch prose">
+          <Content />
+        </div>
+        <p class="actions">
+          <ExternalLink class="btn btn--primary" href={itch.url}>Get the game on itch.io</ExternalLink>
+          <a class="btn" href={withBase('/rules/')}>Read the rules</a>
+        </p>
+        <p class="hero__note">
+          Downloads, updates and discussion live on the <ExternalLink href={itch.url}>itch.io page</ExternalLink>. This site
+          is a place to read the game.
+        </p>
       </div>
-    </article>
+      <div class="hero__art">
+        <ArtSlot label="Cover art placeholder" ratio="3 / 4" />
+      </div>
+    </section>
 
     <Ornament />
 
-    <div class="grid">
-      <section class="card">
-        <h3>Card title</h3>
-        <p>Short description for a download or a section of the site.</p>
-        <ExternalLink class="btn" href="https://example.com">External button</ExternalLink>
-      </section>
-      <ArtSlot label="Artwork placeholder" />
-      <ArtSlot label="Portrait placeholder" ratio="3 / 4" />
-    </div>
+    <section aria-labelledby="community-title">
+      <h2 id="community-title" class="section-title">Find the game elsewhere</h2>
+      <ul class="link-cards" role="list">
+        {
+          elsewhere.map((link) => (
+            <li class="card link-card">
+              <h3>{link.label}</h3>
+              {link.note && <p>{link.note}</p>}
+              <ExternalLink class="btn" href={link.url}>
+                Open {link.label}
+              </ExternalLink>
+            </li>
+          ))
+        }
+        <li class="card link-card" lang={translation.lang}>
+          <h3>{translation.label}</h3>
+          <p>Uma tradução para o português do Brasil, publicada no itch.io.</p>
+          <ExternalLink class="btn" href={translation.url}>Ler em português</ExternalLink>
+        </li>
+      </ul>
+    </section>
+
+    <Ornament />
+
+    <section aria-labelledby="sections-title">
+      <h2 id="sections-title" class="section-title">On this site</h2>
+      <ul class="section-links" role="list">
+        {
+          sections.map((s) => (
+            <li>
+              <a class="section-link" href={withBase(s.href)}>
+                <span class="section-link__title">{s.title}</span>
+                <span class="section-link__text">{s.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-m);
+  }
+
+  @media (min-width: 52rem) {
+    .hero {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--space-xl);
+    }
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 2rem + 5vw, 5.75rem);
+    line-height: 0.95;
+    margin-block: var(--space-2xs) var(--space-xs);
+    text-shadow: 0 2px 24px rgb(138 36 28 / 0.35);
+  }
+
+  .hero__tagline {
+    margin: 0 0 var(--space-m);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-2);
+    color: var(--text-muted);
+  }
+
+  .hero__pitch {
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .hero__note {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .hero__art {
+    max-width: 15rem;
+    width: 100%;
+    justify-self: center;
+  }
+
+  @media (min-width: 52rem) {
+    .hero__art {
+      max-width: 26rem;
+    }
+  }
+
+  .section-title {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-m);
+  }
+
+  .link-cards,
+  .section-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link-cards,
+  .section-links {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .link-card p {
+    margin: 0 0 var(--space-xs);
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .link-card .btn {
+    align-self: flex-start;
+    padding-inline: var(--space-s);
+    white-space: nowrap;
+  }
+
+  .section-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    height: 100%;
+    padding: var(--space-m);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blood);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .section-link:hover {
+    background: var(--raised);
+    border-color: var(--text-muted);
+    border-left-color: var(--blood-text);
+  }
+
+  .section-link__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--text);
+  }
+
+  .section-link__title::after {
+    content: ' →';
+    color: var(--blood-text);
+  }
+
+  .section-link__text {
+    color: var(--text-muted);
+  }
+</style>
