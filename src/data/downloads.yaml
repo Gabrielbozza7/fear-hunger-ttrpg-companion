@@ -1,0 +1,52 @@
+# Cards on the Downloads page, in the order they appear.
+# The files themselves stay on itch.io; every button links there.
+#
+# Each card starts with "- id:" and needs: id, title, kind, description.
+# Optional: format, size, url (defaults to the itch.io page), placeholder (true shows a note).
+# Keep the two-space indentation exactly as it is.
+
+- id: core-rules
+  title: Fear & Hunger TTRPG
+  kind: Core rulebook
+  format: PDF
+  size: 23.7 MB
+  description: The complete game. Everything needed to make characters and run an expedition.
+  placeholder: true
+
+- id: the-dark-souls
+  title: The Dark Souls
+  kind: Supplement
+  format: PDF
+  size: 4.3 MB
+  description: A companion book to the core rules.
+  placeholder: true
+
+- id: traits-book
+  title: Traits Book
+  kind: Supplement
+  format: PDF
+  size: 11.5 MB
+  description: The full list of traits, with their effects and their costs.
+  placeholder: true
+
+- id: character-sheet
+  title: Character Sheet
+  kind: Character sheet
+  format: PDF
+  size: 2.8 MB
+  description: A printable sheet for a single character.
+  placeholder: true
+
+- id: character-sheets-pack
+  title: Character Sheets Pack
+  kind: Character sheets
+  format: RAR archive
+  size: 38.9 MB
+  description: Every character sheet in one download.
+  placeholder: true
+
+- id: art-pack
+  title: Art Pack
+  kind: Art
+  description: The artwork from the books, for use at the table or as handouts.
+  placeholder: true

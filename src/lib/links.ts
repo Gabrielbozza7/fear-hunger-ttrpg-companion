@@ -1,12 +1,9 @@
 import { getCollection } from 'astro:content';
 
-/** Display order for the outside links; anything not listed here comes after, alphabetically. */
-const ORDER = ['itch', 'discord', 'patreon', 'bluesky', 'translation-pt'];
-
+/** Outside links in the order they are written in src/data/links.yaml. */
 export async function getLinks() {
   const links = await getCollection('links');
-  const rank = (id: string) => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
-  return links.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+  return links.sort((a, b) => a.data.position - b.data.position);
 }
 
 export async function getLink(id: string) {

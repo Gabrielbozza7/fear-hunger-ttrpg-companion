@@ -1,0 +1,190 @@
+---
+import DiscussLinks from '../components/DiscussLinks.astro';
+import Base from '../layouts/Base.astro';
+import { inOrder } from '../lib/data';
+
+const entries = await inOrder('status');
+
+const groups = [
+  { state: 'released', title: 'Released', blurb: 'Out now on itch.io.' },
+  { state: 'in-progress', title: 'In progress', blurb: 'Being written, tested or drawn.' },
+  { state: 'planned', title: 'Planned', blurb: 'On the list, not started yet.' },
+] as const;
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const hasExamples = entries.some((e) => e.data.example);
+---
+<Base title="Status" description="What is released and what is still in progress for the Fear & Hunger tabletop RPG.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Status</p>
+      <h1>Status</h1>
+      <p class="lede">What is out, what is being worked on, and what comes after.</p>
+    </header>
+
+    {
+      hasExamples && (
+        <div class="notice" role="note">
+          <strong>Example entries.</strong>
+          <span>Entries tagged “Example” are made up to show the layout.</span>
+        </div>
+      )
+    }
+
+    <div class="status-groups">
+      {
+        groups.map((group) => {
+          const items = entries.filter((e) => e.data.state === group.state);
+          return (
+            items.length > 0 && (
+              <section class={`status-group status-group--${group.state}`} aria-labelledby={`status-${group.state}`}>
+                <h2 id={`status-${group.state}`}>
+                  <span class="status-mark" aria-hidden="true" />
+                  {group.title}
+                  <span class="status-count">{items.length}</span>
+                </h2>
+                <p class="status-blurb">{group.blurb}</p>
+                <ul role="list">
+                  {items.map(({ data }) => (
+                    <li class="status-item">
+                      <div class="status-item__head">
+                        <h3>{data.name}</h3>
+                        {data.version && <span class="tag">v{data.version}</span>}
+                        {data.example && <span class="tag tag--example">Example</span>}
+                      </div>
+                      {data.note && <p>{data.note}</p>}
+                      {data.updated && (
+                        <p class="status-item__date">
+                          Updated <time datetime={data.updated.toISOString().slice(0, 10)}>{dateFormat.format(data.updated)}</time>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          );
+        })
+      }
+    </div>
+
+    <DiscussLinks what="what is coming next" />
+  </div>
+</Base>
+
+<style>
+  .status-groups {
+    display: grid;
+    gap: var(--space-xl);
+    max-width: 52rem;
+  }
+
+  .status-group h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--step-3);
+  }
+
+  .status-count {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 0.6em;
+  }
+
+  /* Shape + colour, so the state never depends on colour alone. */
+  .status-mark {
+    width: 0.7em;
+    height: 0.7em;
+    flex: none;
+    border: 2px solid var(--text);
+  }
+
+  .status-group--released .status-mark {
+    background: var(--text);
+    border-radius: 50%;
+  }
+
+  .status-group--in-progress .status-mark {
+    border-color: var(--blood-text);
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--blood-text) 50%, transparent 50%);
+  }
+
+  .status-group--planned .status-mark {
+    border-color: var(--text-muted);
+    border-style: dashed;
+    border-radius: 50%;
+  }
+
+  .status-blurb {
+    margin: var(--space-3xs) 0 var(--space-s);
+    color: var(--text-muted);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .status-item {
+    padding: var(--space-s) var(--space-2xs);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .status-group--released .status-item {
+    border-left: 3px solid var(--text-muted);
+  }
+
+  .status-group--in-progress .status-item {
+    border-left: 3px solid var(--blood-text);
+  }
+
+  .status-group--planned .status-item {
+    border-left: 3px dashed var(--border);
+  }
+
+  .status-item {
+    padding-left: var(--space-s);
+  }
+
+  .status-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-xs);
+  }
+
+  .status-item h3 {
+    font-size: var(--step-1);
+  }
+
+  .status-item p {
+    margin: var(--space-3xs) 0 0;
+    max-width: var(--measure);
+  }
+
+  .status-item__date {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .tag {
+    font-family: var(--font-display-sc);
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    padding: 0 0.5em;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .tag--example {
+    border-color: var(--blood-text);
+    color: var(--blood-text);
+  }
+</style>

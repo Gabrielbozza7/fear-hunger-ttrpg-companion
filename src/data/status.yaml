@@ -1,0 +1,46 @@
+# The Status page. See docs/editing-the-status-page.md for a step-by-step guide.
+#
+# Each entry starts with "- id:" and needs: id, name, state.
+#   state must be one of:  released   in-progress   planned
+# Optional: version, updated (a date written YYYY-MM-DD), note, example (true marks a made-up sample entry).
+
+- id: core-rules
+  name: Core rulebook
+  state: released
+  updated: 2025-03-04
+  note: The complete game, available on itch.io.
+
+- id: the-dark-souls
+  name: The Dark Souls
+  state: released
+  updated: 2025-03-04
+
+- id: traits-book
+  name: Traits Book
+  state: released
+  updated: 2025-03-04
+
+- id: character-sheets
+  name: Character sheets
+  state: released
+
+- id: art-pack
+  name: Art pack
+  state: released
+
+- id: translation-pt
+  name: Portuguese (Brazil) translation
+  state: released
+  note: A fan translation, hosted on its translator's itch.io page.
+
+- id: example-expansion
+  name: A new expansion
+  state: in-progress
+  note: An example entry, to show how work in progress looks.
+  example: true
+
+- id: example-revision
+  name: Revised character sheet
+  state: planned
+  note: An example entry, to show how planned work looks.
+  example: true

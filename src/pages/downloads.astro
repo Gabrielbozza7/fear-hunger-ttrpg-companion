@@ -1,0 +1,90 @@
+---
+import DiscussLinks from '../components/DiscussLinks.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Base from '../layouts/Base.astro';
+import { inOrder } from '../lib/data';
+import { getLink } from '../lib/links';
+
+const itch = await getLink('itch');
+const downloads = await inOrder('downloads');
+const anyPlaceholder = downloads.some((d) => d.data.placeholder);
+---
+<Base title="Downloads" description="Rulebooks, supplements, character sheets and art for the Fear & Hunger tabletop RPG.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Downloads</p>
+      <h1>Downloads</h1>
+      <p class="lede">
+        Every file lives on the creator's <ExternalLink href={itch.url}>itch.io page</ExternalLink>, along with
+        updates and the comment section. The buttons below take you there.
+      </p>
+    </header>
+
+    {
+      anyPlaceholder && (
+        <div class="notice" role="note">
+          <strong>Placeholder text.</strong>
+          <span>The descriptions below are filler until the creator writes her own.</span>
+        </div>
+      )
+    }
+
+    <ul class="downloads" role="list">
+      {
+        downloads.map(({ data }) => (
+          <li class="card download">
+            <p class="eyebrow">{data.kind}</p>
+            <h2>{data.title}</h2>
+            <p class="download__text">{data.description}</p>
+            {(data.format || data.size) && (
+              <p class="download__meta">{[data.format, data.size].filter(Boolean).join(' · ')}</p>
+            )}
+            <ExternalLink class="btn btn--primary" href={data.url ?? itch.url}>
+              Get it on itch.io
+            </ExternalLink>
+          </li>
+        ))
+      }
+    </ul>
+
+    <DiscussLinks what="the downloads" />
+  </div>
+</Base>
+
+<style>
+  .downloads {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .download {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .download h2 {
+    font-size: var(--step-2);
+    margin: 0;
+  }
+
+  .download__text {
+    flex: 1;
+    margin: 0;
+  }
+
+  .download__meta {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .download .btn {
+    align-self: flex-start;
+  }
+</style>

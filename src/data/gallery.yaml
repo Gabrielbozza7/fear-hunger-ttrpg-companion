@@ -1,0 +1,54 @@
+# Pictures on the Gallery page, in the order they appear.
+#
+# To add a picture:
+#   1. Upload the image file to the folder src/assets/gallery/
+#   2. Add an entry below with "image:" set to the exact file name, e.g. image: lantern-bearer.jpg
+#   3. Write "alt:" as a short description of the picture for people who cannot see it.
+#
+# Entries without "image:" show an empty frame (a placeholder).
+# "shape" is optional: portrait, landscape or square (default: portrait).
+
+- id: slot-01
+  alt: Placeholder for a character portrait
+  caption: Character portrait
+  shape: portrait
+
+- id: slot-02
+  alt: Placeholder for a scene illustration
+  caption: Scene illustration
+  shape: landscape
+
+- id: slot-03
+  alt: Placeholder for a creature illustration
+  caption: Creature
+  shape: portrait
+
+- id: slot-04
+  alt: Placeholder for an item illustration
+  caption: Item
+  shape: square
+
+- id: slot-05
+  alt: Placeholder for a location illustration
+  caption: Location
+  shape: landscape
+
+- id: slot-06
+  alt: Placeholder for a character portrait
+  caption: Character portrait
+  shape: portrait
+
+- id: slot-07
+  alt: Placeholder for a creature illustration
+  caption: Creature
+  shape: square
+
+- id: slot-08
+  alt: Placeholder for a map
+  caption: Map
+  shape: landscape
+
+- id: slot-09
+  alt: Placeholder for a character portrait
+  caption: Character portrait
+  shape: portrait
