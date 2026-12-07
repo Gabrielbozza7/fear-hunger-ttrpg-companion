@@ -1,0 +1,90 @@
+---
+/**
+ * Layout for the rules section: chapter sidebar on wide screens,
+ * a collapsible "Chapters & sections" menu on phones.
+ */
+import type { MarkdownHeading } from 'astro';
+import RulesNav from '../components/RulesNav.astro';
+import { getRules } from '../lib/rules';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentId?: string;
+  headings?: MarkdownHeading[];
+}
+const { title, description, currentId, headings } = Astro.props;
+const chapters = await getRules();
+---
+<Base title={title} description={description}>
+  <div class="wrap rules-layout">
+    <aside class="rules-layout__side">
+      <div class="rules-layout__sticky">
+        <RulesNav chapters={chapters} currentId={currentId} headings={headings} />
+      </div>
+    </aside>
+    <details class="rules-layout__menu">
+      <summary>Chapters &amp; sections</summary>
+      <RulesNav chapters={chapters} currentId={currentId} headings={headings} />
+    </details>
+    <div class="rules-layout__main">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .rules-layout {
+    display: grid;
+    gap: var(--space-m) var(--space-xl);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules-layout__side {
+    display: none;
+  }
+
+  .rules-layout__menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .rules-layout__menu summary {
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-s);
+    font-family: var(--font-display-sc);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .rules-layout__menu[open] summary {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rules-layout__menu :global(.rules-nav) {
+    padding: var(--space-s);
+  }
+
+  @media (min-width: 60rem) {
+    .rules-layout {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+
+    .rules-layout__side {
+      display: block;
+    }
+
+    .rules-layout__menu {
+      display: none;
+    }
+
+    .rules-layout__sticky {
+      position: sticky;
+      top: var(--space-m);
+      max-height: calc(100vh - 2 * var(--space-m));
+      overflow-y: auto;
+      padding-right: var(--space-2xs);
+    }
+  }
+</style>

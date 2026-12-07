@@ -116,3 +116,43 @@
 .prose tbody tr:nth-child(even) {
   background: rgb(255 255 255 / 0.025);
 }
+
+/* Heading self-links (added to Markdown headings at build time).
+   The whole heading is the link; a "#" marker appears on hover and keyboard focus,
+   and stays faintly visible on touch screens where there is no hover. */
+.prose .heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose .heading-link::after {
+  content: '#';
+  margin-left: 0.35em;
+  font-size: 0.7em;
+  color: var(--blood-text);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.prose .heading-link:hover::after,
+.prose .heading-link:focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .prose .heading-link::after {
+    opacity: 0.6;
+  }
+}
+
+/* Leave room above a heading when jumping to it from a link. */
+.prose :is(h2, h3, h4) {
+  scroll-margin-top: var(--space-m);
+}
+
+.prose :is(h2, h3, h4):target {
+  text-decoration: underline;
+  text-decoration-color: var(--blood);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}

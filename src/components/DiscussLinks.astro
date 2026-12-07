@@ -1,0 +1,45 @@
+---
+/** "Discuss on itch.io / Discord" box. The site has no comments; discussion stays on itch and Discord. */
+import { getLink } from '../lib/links';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  /** What is being discussed, e.g. "this chapter". */
+  what?: string;
+}
+const { what = 'this page' } = Astro.props;
+const itch = await getLink('itch');
+const discord = await getLink('discord');
+---
+<aside class="discuss" aria-label="Discussion">
+  <h2 class="discuss__title">Questions about {what}?</h2>
+  <p>This site has no comments. Ask on the itch.io page or in the Discord, where the creator and other players can answer.</p>
+  <p class="actions">
+    <ExternalLink class="btn" href={itch.url}>Discuss on itch.io</ExternalLink>
+    <ExternalLink class="btn" href={discord.url}>Join the Discord</ExternalLink>
+  </p>
+</aside>
+
+<style>
+  .discuss {
+    margin-top: var(--space-xl);
+    padding: var(--space-m);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blood);
+    max-width: var(--measure);
+  }
+
+  .discuss__title {
+    font-size: var(--step-1);
+  }
+
+  .discuss p {
+    margin: var(--space-2xs) 0 0;
+    color: var(--text-muted);
+  }
+
+  .discuss .actions {
+    margin-bottom: 0;
+  }
+</style>

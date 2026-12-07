@@ -1,0 +1,110 @@
+---
+/**
+ * Chapter list for the rules section. Under the current chapter it also lists that
+ * chapter's sections, so the sidebar doubles as an "on this page" contents list.
+ */
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/url';
+
+interface Props {
+  chapters: CollectionEntry<'rules'>[];
+  currentId?: string;
+  headings?: MarkdownHeading[];
+}
+const { chapters, currentId, headings = [] } = Astro.props;
+const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<nav class="rules-nav" aria-label="Rules chapters">
+  <p class="eyebrow rules-nav__label">Chapters</p>
+  <ol class="rules-nav__chapters">
+    {
+      chapters.map((ch) => {
+        const current = ch.id === currentId;
+        return (
+          <li class:list={{ current }}>
+            <a href={withBase(`/rules/${ch.id}/`)} aria-current={current ? 'page' : undefined}>
+              {ch.data.title}
+            </a>
+            {current && sections.length > 0 && (
+              <ol class="rules-nav__sections" aria-label="On this page">
+                {sections.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .rules-nav__label {
+    margin-bottom: var(--space-2xs);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rules-nav__chapters > li + li {
+    margin-top: var(--space-3xs);
+  }
+
+  .rules-nav__chapters > li > a {
+    display: block;
+    padding: var(--space-3xs) var(--space-xs);
+    border-left: 2px solid var(--border);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .rules-nav__chapters > li > a:hover {
+    color: var(--text);
+    border-left-color: var(--text-muted);
+  }
+
+  .rules-nav__chapters > li > a[aria-current='page'] {
+    color: var(--text);
+    border-left-color: var(--blood-text);
+  }
+
+  .rules-nav__sections {
+    margin: var(--space-3xs) 0 var(--space-xs);
+    padding-left: var(--space-xs);
+    border-left: 2px solid var(--border);
+    font-size: var(--step--1);
+  }
+
+  .rules-nav__sections a {
+    display: block;
+    padding: 0.2rem var(--space-xs);
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .rules-nav__sections a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .rules-nav__sections .depth-3 a {
+    padding-left: var(--space-m);
+  }
+
+  /* Bigger tap targets on touch screens. */
+  @media (pointer: coarse) {
+    .rules-nav__sections a {
+      padding-block: var(--space-2xs);
+    }
+  }
+</style>

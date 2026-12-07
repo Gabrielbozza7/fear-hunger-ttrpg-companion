@@ -1,0 +1,92 @@
+---
+import { withBase } from '../../lib/url';
+import { getRules } from '../../lib/rules';
+import RulesLayout from '../../layouts/RulesLayout.astro';
+import DiscussLinks from '../../components/DiscussLinks.astro';
+
+const chapters = await getRules();
+const first = chapters[0];
+---
+<RulesLayout title="Rules" description="The rules of the Fear & Hunger tabletop RPG, one chapter per page.">
+  <header class="page-head">
+    <p class="eyebrow">The rules</p>
+    <h1>Rules</h1>
+    <p class="lede">
+      The whole game, one chapter per page. Every heading is a link: click it, then copy the address to point your
+      table at the exact rule.
+    </p>
+  </header>
+
+  <ol class="chapter-list" role="list">
+    {
+      chapters.map((ch) => (
+        <li>
+          <a class="chapter-link" href={withBase(`/rules/${ch.id}/`)}>
+            <span class="chapter-link__title">{ch.data.title}</span>
+            {ch.data.description && <span class="chapter-link__text">{ch.data.description}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    first && (
+      <p class="actions">
+        <a class="btn btn--primary" href={withBase(`/rules/${first.id}/`)}>
+          Start with {first.data.title}
+        </a>
+      </p>
+    )
+  }
+
+  <DiscussLinks what="the rules" />
+</RulesLayout>
+
+<style>
+  .chapter-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: var(--measure);
+    counter-reset: chapter;
+  }
+
+  .chapter-list li {
+    counter-increment: chapter;
+  }
+
+  .chapter-list li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .chapter-link {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0 var(--space-xs);
+    padding: var(--space-s) var(--space-2xs);
+    text-decoration: none;
+  }
+
+  .chapter-link::before {
+    content: counter(chapter, upper-roman) '.';
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--blood-text);
+  }
+
+  .chapter-link:hover {
+    background: var(--surface);
+  }
+
+  .chapter-link__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--text);
+  }
+
+  .chapter-link__text {
+    color: var(--text-muted);
+  }
+</style>
