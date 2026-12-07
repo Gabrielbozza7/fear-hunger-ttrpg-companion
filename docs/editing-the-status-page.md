@@ -105,7 +105,7 @@ Delete all of its lines, from its `- id:` line down to the line just before the 
 ### Remove the sample entries
 
 The site came with two made-up entries marked `example: true`. Delete both entries once you've
-added your own. The "Example entries" notice disappears automatically.
+added your own.
 
 ### Change the order
 

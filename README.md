@@ -19,8 +19,8 @@ First-time visitors see a short content warning. Every page has a footer saying 
 unofficial fan project.
 
 > **Placeholder content.** This is a first version: the introduction, the card descriptions and the
-> Status page's "Example" entries are filler, and the gallery has empty frames where art goes. Each
-> place shows a small "Placeholder" notice until you replace it (see below).
+> Status page's entries tagged "Example" are filler, and the gallery has empty frames where art goes.
+> The Downloads and Gallery pages show a small "Placeholder" notice until you replace them (see below).
 
 ---
 

@@ -12,7 +12,6 @@ const groups = [
 ] as const;
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const hasExamples = entries.some((e) => e.data.example);
 ---
 <Base title="Status" description="What is released and what is still in progress for the Fear & Hunger tabletop RPG.">
   <div class="wrap">
@@ -21,15 +20,6 @@ const hasExamples = entries.some((e) => e.data.example);
       <h1>Status</h1>
       <p class="lede">What is out, what is being worked on, and what comes after.</p>
     </header>
-
-    {
-      hasExamples && (
-        <div class="notice" role="note">
-          <strong>Example entries.</strong>
-          <span>Entries tagged “Example” are made up to show the layout.</span>
-        </div>
-      )
-    }
 
     <div class="status-groups">
       {
