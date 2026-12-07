@@ -1,0 +1,10 @@
+---
+/** A link to another website, marked as such for sighted and screen-reader users. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+const { href, class: className, ...rest } = Astro.props;
+---
+<a href={href} class={className} rel="noopener" {...rest}>
+  <slot /><span class="btn__ext" aria-hidden="true">&nbsp;↗</span><span class="visually-hidden"> (opens another website)</span>
+</a>

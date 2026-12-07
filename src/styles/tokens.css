@@ -1,0 +1,56 @@
+/*
+ * Design tokens: the one place for colours, fonts, spacing.
+ * Contrast (WCAG) measured against --bg / --surface / --raised:
+ *   --text        14.6 / 13.5 / 12.5   (body text)
+ *   --text-muted   7.9 /  7.3 /  6.8   (secondary text)
+ *   --blood-text   6.9 /  6.4 /  5.9   (links, accents that are text)
+ *   --focus       12.4 / 11.5 / 10.6   (focus ring)
+ *   --blood        2.2              -> decoration only, never text
+ *   --on-blood on --blood: 7.5        (button labels)
+ */
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --bg: #100d0b;
+  --surface: #1b1612;
+  --raised: #241d17;
+  --text: #e8dfca;
+  --text-muted: #b0a48d;
+  --blood: #8a241c;
+  --blood-deep: #4d130f;
+  --blood-text: #e0806f;
+  --on-blood: #f3ead6;
+  --border: #4a3b2f;
+  --focus: #f0c987;
+
+  /* Type */
+  --font-display: 'IM Fell English', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-display-sc: 'IM Fell English SC', var(--font-display);
+  --font-body: 'Source Serif 4 Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  --step--1: clamp(0.86rem, 0.83rem + 0.12vw, 0.92rem);
+  --step-0: clamp(1.06rem, 1.02rem + 0.2vw, 1.16rem);
+  --step-1: clamp(1.3rem, 1.2rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 0.9vw, 2.05rem);
+  --step-3: clamp(2rem, 1.65rem + 1.6vw, 2.9rem);
+  --step-4: clamp(2.5rem, 1.9rem + 2.8vw, 4.2rem);
+
+  --measure: 68ch;
+  --leading: 1.65;
+
+  /* Space */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5.5rem;
+
+  --page-max: 72rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --radius: 2px;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.5), 0 10px 30px -12px rgb(0 0 0 / 0.8);
+}

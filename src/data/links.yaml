@@ -1,0 +1,29 @@
+# Outside links used across the whole site (header, footer, home page, "Discuss" boxes).
+# To change a link, edit the url line. Keep the two-space indentation.
+# Removing an entry is not recommended: other parts of the site expect these names.
+
+itch:
+  label: itch.io page
+  url: https://blooming-prattler-blossom.itch.io/fear-hunger-unofficial-ttrpg
+  note: Downloads, updates and the comment section.
+
+discord:
+  label: Discord
+  url: https://discord.gg/ckQJEw9BKX
+  note: Talk with other players and GMs.
+
+patreon:
+  label: Patreon
+  url: https://www.patreon.com/salvasalva
+  note: Support the creator's work.
+
+bluesky:
+  label: Bluesky
+  url: https://bsky.app/profile/salvasalva55.bsky.social
+  note: News and updates.
+
+translation-pt:
+  label: Tradução em português
+  url: https://bigmouthstrikesagain.itch.io/fear-hunger-rpg-pt-br-2024
+  note: Portuguese (Brazil) translation, hosted on itch.io.
+  lang: pt-BR

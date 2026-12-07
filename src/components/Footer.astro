@@ -1,0 +1,78 @@
+---
+import { getLinks } from '../lib/links';
+import ExternalLink from './ExternalLink.astro';
+import Ornament from './Ornament.astro';
+
+const links = await getLinks();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <Ornament />
+    <div class="site-footer__grid">
+      <div>
+        <h2 class="eyebrow">About this site</h2>
+        <p>
+          An <strong>unofficial fan project</strong>. It is not affiliated with, endorsed by, or connected
+          to <em>Fear &amp; Hunger</em> or its creator.
+        </p>
+        <p>
+          Tabletop game content &copy; the creator of the Fear &amp; Hunger Unofficial TTRPG. Downloads and
+          discussion live on the itch.io page.
+        </p>
+      </div>
+      <nav aria-label="Elsewhere">
+        <h2 class="eyebrow">Elsewhere</h2>
+        <ul class="site-footer__links">
+          {
+            links.map((link) => (
+              <li lang={link.data.lang}>
+                <ExternalLink href={link.data.url}>{link.data.label}</ExternalLink>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-bottom: var(--space-xl);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  .site-footer h2 {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .site-footer p {
+    margin: 0 0 var(--space-2xs);
+    max-width: 52ch;
+  }
+
+  .site-footer strong {
+    color: var(--text);
+  }
+
+  .site-footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+  }
+
+  .site-footer__links a {
+    display: inline-block;
+    padding-block: var(--space-3xs);
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+/**
+ * An empty frame where the creator's own artwork will go.
+ * `ratio` is a CSS aspect-ratio such as "4 / 3" or "3 / 4".
+ */
+interface Props {
+  label?: string;
+  ratio?: string;
+}
+const { label = 'Artwork placeholder', ratio = '4 / 3' } = Astro.props;
+---
+<div class="art-slot" style={`--ratio: ${ratio}`} role="img" aria-label={label}>
+  <span aria-hidden="true">{label}</span>
+</div>

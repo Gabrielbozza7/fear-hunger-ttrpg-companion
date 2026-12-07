@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+---
+<Base title="Page not found">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Error 404</p>
+      <h1>Nothing lives here</h1>
+      <p class="lede">The page you were looking for is gone, or never was. The passage behind you is still open.</p>
+    </header>
+    <p><a class="btn" href={withBase('/')}>Return to the entrance</a></p>
+  </div>
+</Base>

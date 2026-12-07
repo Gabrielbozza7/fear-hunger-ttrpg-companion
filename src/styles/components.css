@@ -1,0 +1,159 @@
+/* Reusable pieces: buttons, cards, notices, placeholder art slots, ornament. */
+
+/* Buttons (links styled as buttons; the site has no forms). */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-m);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 2.75rem; /* comfortable touch target */
+  padding: var(--space-2xs) var(--space-m);
+  font-family: var(--font-display-sc);
+  font-size: var(--step-0);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: #2f261e;
+  border-color: var(--text);
+}
+
+.btn--primary {
+  color: var(--on-blood);
+  background: var(--blood);
+  border-color: var(--blood-text);
+}
+
+.btn--primary:hover {
+  background: #a02a21;
+  border-color: var(--on-blood);
+}
+
+.btn__ext {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+/* Cards */
+.card {
+  position: relative;
+  padding: var(--space-m);
+  background: linear-gradient(180deg, var(--raised), var(--surface));
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--blood);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card h2,
+.card h3 {
+  font-size: var(--step-1);
+  margin-bottom: var(--space-2xs);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+}
+
+/* Notices (e.g. "this is placeholder text") */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-xs);
+  align-items: baseline;
+  padding: var(--space-xs) var(--space-s);
+  margin-block: var(--space-m);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.notice strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Placeholder slot where the creator's own art will go */
+.art-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio, 4 / 3);
+  padding: var(--space-s);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgb(138 36 28 / 0.08) 10px 11px),
+    var(--surface);
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  font-family: var(--font-display-sc);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* Ornament: a thin rule with a small mark in the middle */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-block: var(--space-l);
+  color: var(--blood);
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blood) 30%, var(--blood) 70%, transparent);
+}
+
+.ornament svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+
+/* Page heading block */
+.page-head {
+  margin-bottom: var(--space-l);
+}
+
+.page-head h1 {
+  font-size: var(--step-4);
+  margin-block: var(--space-3xs) var(--space-xs);
+}
+
+.page-head .lede {
+  max-width: var(--measure);
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--text-muted);
+}

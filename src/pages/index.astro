@@ -1,14 +1,74 @@
 ---
+/*
+ * TEMPORARY (stage 2): a specimen of the design system so it can be reviewed.
+ * Replaced by the real home page in stage 3.
+ */
+import ArtSlot from '../components/ArtSlot.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Ornament from '../components/Ornament.astro';
+import Base from '../layouts/Base.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fear &amp; Hunger TTRPG — Unofficial Companion</title>
-  </head>
-  <body>
-    <h1>Fear &amp; Hunger TTRPG — Unofficial Companion</h1>
-    <p>Scaffold. The real layout arrives in the next stage.</p>
-  </body>
-</html>
+<Base title="Design specimen">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Design specimen &middot; temporary</p>
+      <h1>The ink is still wet</h1>
+      <p class="lede">
+        Headings, body text, buttons, cards and placeholders, shown together so the look can be judged before
+        the real pages arrive.
+      </p>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Placeholder text.</strong>
+      <span>Everything written here is filler in the spirit of the game, not the creator's rules.</span>
+    </div>
+
+    <p class="actions">
+      <a class="btn btn--primary" href="#specimen">Primary action</a>
+      <a class="btn" href="#specimen">Secondary action</a>
+    </p>
+
+    <Ornament />
+
+    <article class="prose" id="specimen">
+      <h2>Second-level heading</h2>
+      <p>
+        The torch gutters. Somewhere below, water drips on stone with the patience of something that has never
+        needed to hurry. You count your rations twice, and the second count is lower than the first. This is
+        body text at a comfortable length, with an <a href="#specimen">inline link</a> and some <strong>bold emphasis</strong> and <em>italic voice</em>.
+      </p>
+      <h3>Third-level heading</h3>
+      <ul>
+        <li>A list item about the weight of iron.</li>
+        <li>A second item, concerning hunger.</li>
+        <li>A third, which nobody wished to write down.</li>
+      </ul>
+      <blockquote>“Do not trust the warmth of the lower halls.” — scratched into a door</blockquote>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Roll</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>The lantern goes out.</td></tr>
+          <tr><td>2–3</td><td>A sound from the dark, then nothing.</td></tr>
+          <tr><td>4–6</td><td>You press on, unharmed for now.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </article>
+
+    <Ornament />
+
+    <div class="grid">
+      <section class="card">
+        <h3>Card title</h3>
+        <p>Short description for a download or a section of the site.</p>
+        <ExternalLink class="btn" href="https://example.com">External button</ExternalLink>
+      </section>
+      <ArtSlot label="Artwork placeholder" />
+      <ArtSlot label="Portrait placeholder" ratio="3 / 4" />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,123 @@
+---
+import { stripBase, withBase } from '../lib/url';
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/rules/', label: 'Rules' },
+  { href: '/downloads/', label: 'Downloads' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/status/', label: 'Status' },
+];
+
+const current = stripBase(Astro.url.pathname);
+const isCurrent = (href: string) =>
+  href === '/' ? current === '/' : current === href || current.startsWith(href) || `${current}/` === href;
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-title" href={withBase('/')}>
+      <span class="site-title__main">Fear &amp; Hunger</span>
+      <span class="site-title__sub">Tabletop RPG &middot; unofficial companion</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: rgb(16 13 11 / 0.85);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
+    padding-block: var(--space-s);
+  }
+
+  .site-title {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .site-title__main {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+  }
+
+  .site-title__sub {
+    font-family: var(--font-display-sc);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: var(--space-2xs) var(--space-xs);
+    min-height: 2.75rem;
+    font-family: var(--font-display-sc);
+    font-size: var(--step-0);
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+    border-bottom-color: var(--border);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--text);
+    border-bottom-color: var(--blood-text);
+  }
+
+  /* Phones: one row of five, edge to edge, smaller type. */
+  @media (max-width: 40rem) {
+    nav {
+      width: 100%;
+    }
+
+    .site-nav {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
+      margin-inline: calc(-1 * var(--space-3xs));
+    }
+
+    .site-nav a {
+      padding-inline: var(--space-3xs);
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+    }
+  }
+</style>

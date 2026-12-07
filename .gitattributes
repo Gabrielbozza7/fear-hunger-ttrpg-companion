@@ -1,0 +1,8 @@
+# Keep line endings consistent no matter who edits (Windows, Mac, GitHub web editor).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
