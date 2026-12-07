@@ -71,8 +71,8 @@ transfer, rename or custom domain without code changes.
   to fix in plain words (custom zod messages, or a thrown `Error` naming the file and field).
 - Comments at the top of each data file explain its format. Keep them accurate when changing a
   schema, along with the README and `docs/`.
-- Placeholder content is always flagged (`placeholder: true`, `example: true`, empty `ArtSlot`
-  frames) and shows a visible notice. Placeholder text is original; never copy the creator's text
+- Placeholder content is flagged in its data (`placeholder: true`, `example: true`, empty `ArtSlot`
+  frames). Placeholder text is original; never copy the creator's text
   or rules in without permission.
 - Dates in YAML are calendar dates: format them with `timeZone: 'UTC'`, or they shift by a day.
 - Code shared with `getStaticPaths` must live inside it: Astro runs that function in isolation, so

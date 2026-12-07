@@ -18,9 +18,9 @@ The site has four pages:
 First-time visitors see a short content warning. Every page has a footer saying the site is an
 unofficial fan project.
 
-> **Placeholder content.** This is a first version: the introduction, the card descriptions and the
+> **Filler to replace.** Some content is a first draft: the download card descriptions and the
 > Status page's entries tagged "Example" are filler, and the gallery has empty frames where art goes.
-> The Downloads and Gallery pages show a small "Placeholder" notice until you replace them (see below).
+> None of them shows a notice, so replace them when you're ready (see below).
 
 ---
 
@@ -83,7 +83,7 @@ appear in the same order as in the file.
 Every button goes to the itch.io page. To send one card somewhere else (a specific itch.io file
 page, for example), add a line `url: https://…` to that card.
 
-When the descriptions are your own, remove the `placeholder: true` lines (or set them to `false`).
+The descriptions are a first draft: replace them with your own words whenever you like.
 
 ### Swap in your art
 

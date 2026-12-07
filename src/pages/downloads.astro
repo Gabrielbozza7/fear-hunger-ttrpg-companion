@@ -10,7 +10,6 @@ import { withBase } from '../lib/url';
 
 const itch = await getLink('itch');
 const downloads = await inOrder('downloads');
-const anyPlaceholder = downloads.some((d) => d.data.placeholder);
 
 // Files hosted on this site (optional "file:" lines) must exist in public/files/.
 for (const { id, data } of downloads) {
@@ -27,20 +26,11 @@ for (const { id, data } of downloads) {
       <p class="eyebrow">Downloads</p>
       <h1>Downloads</h1>
       <p class="lede">
-        Download the files here, or get them from the creator's
+        Download the files here, or get them from the creator's{' '}
         <ExternalLink href={itch.url}>itch.io page</ExternalLink>, the game's home, with updates and the
         comment section.
       </p>
     </header>
-
-    {
-      anyPlaceholder && (
-        <div class="notice" role="note">
-          <strong>Placeholder text.</strong>
-          <span>The descriptions below are filler until the creator writes her own.</span>
-        </div>
-      )
-    }
 
     <ul class="downloads" role="list">
       {

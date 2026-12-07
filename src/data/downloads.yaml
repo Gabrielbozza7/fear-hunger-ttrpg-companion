@@ -3,7 +3,7 @@
 # A card without one links to the itch.io page only.
 #
 # Each card starts with "- id:" and needs: id, title, kind, description.
-# Optional: format, size, file, url (defaults to the itch.io page), placeholder (true shows a note).
+# Optional: format, size, file, url (defaults to the itch.io page).
 # Keep the two-space indentation exactly as it is.
 
 - id: core-rules
@@ -13,7 +13,6 @@
   size: 23.7 MB
   file: fear-and-hunger-ttrpg.pdf
   description: The complete game. Everything needed to make characters and run an expedition.
-  placeholder: true
 
 - id: the-dark-souls
   title: The Dark Souls
@@ -22,7 +21,6 @@
   size: 4.3 MB
   file: the-dark-souls.pdf
   description: A companion book to the core rulebook.
-  placeholder: true
 
 - id: traits-book
   title: Traits Book
@@ -31,7 +29,14 @@
   size: 11.5 MB
   file: traits-book.pdf
   description: The full list of traits, with their effects and their costs.
-  placeholder: true
+
+- id: horror-encyclopedia
+  title: Horror Encyclopedia
+  kind: Supplement
+  format: PDF
+  size: 15.9 MB
+  file: horror-encyclopedia.pdf
+  description: A catalogue of the horrors that wait below, for GMs who want more to throw at their players.
 
 - id: character-sheets-pack
   title: Character Sheets Pack
@@ -40,10 +45,8 @@
   size: 38.9 MB
   file: character-sheets.rar
   description: Every character sheet in one download, as printable PDFs and images.
-  placeholder: true
 
 - id: art-pack
   title: Art Pack
   kind: Art
   description: The artwork from the books, for use at the table or as handouts.
-  placeholder: true
