@@ -3,15 +3,15 @@
 A small website for the **Fear & Hunger Unofficial TTRPG**. It is a friendlier front door to the
 game: what it is, where to get it, its art, and what's coming next.
 
-**The itch.io page stays the game's home.** Every download button on this site links there, and
-there are no comments here: discussion stays on itch.io and Discord.
+**The itch.io page stays the game's home.** The Downloads page offers the files directly and links
+to itch.io on every card, and there are no comments here: discussion stays on itch.io and Discord.
 
 The site has four pages:
 
 | Page | What's on it | Where its content lives |
 | --- | --- | --- |
 | **Home** | Title, introduction, cover art, links to itch.io, Discord, Patreon, Bluesky and the Portuguese translation | `src/content/pages/home.md` |
-| **Downloads** | One card per file, each with a button to itch.io | `src/data/downloads.yaml` |
+| **Downloads** | One card per file, with a download button and a button to itch.io | `src/data/downloads.yaml` |
 | **Gallery** | A grid of artwork | `src/data/gallery.yaml` and the pictures in `src/assets/gallery/` |
 | **Status** | What's released, in progress and planned | `src/data/status.yaml` |
 
@@ -140,15 +140,24 @@ and tells you to rename the file.
 
 To link to it from another page, write the address from the site's root: `[FAQ](/faq/)`.
 
-### Hosting a file on the site itself (optional)
+### Files hosted on the site
 
-Right now every file stays on itch.io, which keeps your download counts and your page in one
-place. If you ever want a card to download a file straight from this site instead:
+The rulebook, The Dark Souls, the Traits Book and the character sheets are stored in
+**`public/files/`**, and their cards have a `file:` line naming them. Those cards show a
+**Download** button plus a smaller itch.io button. Cards without a `file:` line (like the art pack)
+link to itch.io only.
+
+**To update a file**, for example after a new version of the rulebook:
 
 1. Open the folder **`public`** → **`files`** and click **Add file** → **Upload files**.
-2. In `src/data/downloads.yaml`, add `file: the-file-name.pdf` to that card (the exact file name).
+2. Upload the new file with **exactly the same name** as the old one, so it replaces it. Then
+   update `size:` on its card in `src/data/downloads.yaml`.
 
-The card then shows a **Download** button plus a smaller itch.io button. Keep in mind:
+**To host a new file**, upload it the same way and add `file: the-file-name.pdf` to its card (the
+exact file name, no spaces). If a `file:` line names a file that isn't there, the build stops and
+says which one.
+
+Keep in mind:
 
 - Anything in this repository is **public**, including old versions of files you later delete.
 - Uploading in the browser works for files up to **25 MB**. Bigger files need Git on a computer.
