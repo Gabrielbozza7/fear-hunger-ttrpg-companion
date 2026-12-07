@@ -21,6 +21,15 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   output: 'static',
+  // Old addresses from an earlier version of the site, sent to the home page
+  // so saved links and browser autocomplete don't land on "page not found".
+  redirects: Object.fromEntries(
+    ['/rules', '/rules/character-creation', '/rules/combat', '/rules/traits', '/rules/soul-table'].map((from) => [
+      from,
+      // Astro does not add the base path to redirect targets, so add it here.
+      `${base.replace(/\/+$/, '')}/`,
+    ]),
+  ),
   markdown: {
     processor: unified({
       // Lets Markdown files link to other pages as /downloads/ etc. without knowing the base path.
