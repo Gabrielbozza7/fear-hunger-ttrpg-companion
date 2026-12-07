@@ -1,6 +1,6 @@
 /**
  * Prefix a site-internal path with the configured base path.
- * withBase('/rules/combat/') -> '/my-repo/rules/combat/' when base is '/my-repo'.
+ * withBase('/downloads/') -> '/my-repo/downloads/' when base is '/my-repo'.
  * Always use this for internal links and asset URLs; never hardcode the base.
  */
 export function withBase(path = '/'): string {

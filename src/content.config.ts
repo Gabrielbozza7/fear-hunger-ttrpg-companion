@@ -28,23 +28,6 @@ const pages = defineCollection({
   }),
 });
 
-/** Rules chapters. One Markdown file per chapter in src/content/rules/. */
-const rules = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/rules' }),
-  schema: z.object({
-    /** Chapter name, shown as the page title and in the sidebar. */
-    title: z.string(),
-    /** Position in the chapter list: 1 comes first. */
-    order: z.number(),
-    /** One sentence about the chapter, shown on the rules index and in search results. */
-    description: z.string().optional(),
-    /** Shows a "placeholder text" notice until the real rules are in. */
-    placeholder: z.boolean().default(false),
-    /** Hidden from the live site while true. */
-    draft: z.boolean().default(false),
-  }),
-});
-
 /** Cards on the Downloads page. Edited in src/data/downloads.yaml. */
 const downloads = defineCollection({
   loader: yamlFile('src/data/downloads.yaml'),
@@ -90,4 +73,4 @@ const status = defineCollection({
   }),
 });
 
-export const collections = { links, pages, rules, downloads, gallery, status };
+export const collections = { links, pages, downloads, gallery, status };

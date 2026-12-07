@@ -1,7 +1,7 @@
 /**
  * Makes site-internal links in Markdown respect the configured base path.
- * In a .md file, write links from the site root: [Combat](/rules/combat/)
- * With base "/my-repo" that becomes href="/my-repo/rules/combat/".
+ * In a .md file, write links from the site root: [Downloads](/downloads/)
+ * With base "/my-repo" that becomes href="/my-repo/downloads/".
  * Links that are relative, external (https://...), anchors (#...) or protocol-relative (//...) are untouched.
  */
 export default function rehypeBaseLinks(options = {}) {

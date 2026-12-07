@@ -1,9 +1,7 @@
 // @ts-check
-import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
+import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 import rehypeBaseLinks from './src/plugins/rehype-base-links.mjs';
-import rehypeHeadingLinks from './src/plugins/rehype-heading-links.mjs';
-import rehypeTableScroll from './src/plugins/rehype-table-scroll.mjs';
 
 /*
  * Where the site lives is NOT hardcoded here.
@@ -25,12 +23,8 @@ export default defineConfig({
   output: 'static',
   markdown: {
     processor: unified({
-      rehypePlugins: [
-        rehypeHeadingIds,
-        rehypeHeadingLinks,
-        [rehypeBaseLinks, { base }],
-        rehypeTableScroll,
-      ],
+      // Lets Markdown files link to other pages as /downloads/ etc. without knowing the base path.
+      rehypePlugins: [[rehypeBaseLinks, { base }]],
     }),
   },
 });

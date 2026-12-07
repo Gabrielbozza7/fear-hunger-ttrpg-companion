@@ -25,7 +25,7 @@ interface Props {
 const siteName = 'Fear & Hunger TTRPG — Unofficial Companion';
 const {
   title,
-  description = 'An unofficial companion site for the fan-made Fear & Hunger tabletop RPG: rules, downloads, art and release status.',
+  description = 'An unofficial companion site for the fan-made Fear & Hunger tabletop RPG: downloads, art and release status.',
 } = Astro.props;
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
