@@ -38,6 +38,14 @@
   file: horror-encyclopedia.pdf
   description: A catalogue of the horrors that wait below, for GMs who want more to throw at their players.
 
+- id: character-sheet-blank
+  title: Blank Character Sheet (2e)
+  kind: Character sheet
+  format: PDF
+  size: 2.3 MB
+  file: character-sheet-blank-2e.pdf
+  description: A single blank sheet, ready to print and fill in at the table.
+
 - id: character-sheets-pack
   title: Character Sheets Pack
   kind: Character sheets
