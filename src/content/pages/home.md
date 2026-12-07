@@ -7,9 +7,8 @@ tagline: The unofficial tabletop roleplaying game
 placeholder: true
 ---
 
-A tabletop game of desperate expeditions into a place that does not want you. Your party goes down
-with too little food, too little light and too much hope. Each of you carries something worth
-protecting: a body, a mind, a soul. Every one of them can break.
+From the depths of the Dungeons and out of the streets of Prehevil, Fear & Hunger lands at your table! It brings you the tools to run desperate expeditions into places that want you undone, nightmarish horrors eager to see what it will take to make that last compromise. 
+Everyone you carries something worth protecting: a body, a mind, a soul. Every one of them can break and we are spoiled for choice as to how it'll happen.
+Delirium, dementia, mania, madness, mistakes, sickness, suffocation. 
 
-Rules are short and the dice are cruel. A good plan buys a little time and a bad plan ends the
-expedition. Fear works on the characters the same way it works on the people playing them.
+Will you survive or will you come to realize just how much we have in common?
