@@ -1,11 +1,18 @@
 ---
+import { getCollection } from 'astro:content';
 import { stripBase, withBase } from '../lib/url';
+
+// Extra Markdown pages (src/content/pages/) marked "menu: true" are added after the built-in pages.
+const extra = (await getCollection('pages', (p) => p.id !== 'home' && p.data.menu))
+  .sort((a, b) => a.data.menuOrder - b.data.menuOrder || a.data.title.localeCompare(b.data.title))
+  .map((p) => ({ href: `/${p.id}/`, label: p.data.title }));
 
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/downloads/', label: 'Downloads' },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/status/', label: 'Status' },
+  ...extra,
 ];
 
 const current = stripBase(Astro.url.pathname);

@@ -1,15 +1,21 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import ArtSlot from '../components/ArtSlot.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Ornament from '../components/Ornament.astro';
 import Base from '../layouts/Base.astro';
+import { artImage } from '../lib/images';
 import { getLink } from '../lib/links';
 import { withBase } from '../lib/url';
 
 const home = await getEntry('pages', 'home');
 if (!home) throw new Error('src/content/pages/home.md is missing');
 const { Content } = await render(home);
+const cover = home.data.cover ? artImage(home.data.cover, 'The "cover:" line in src/content/pages/home.md') : undefined;
+if (cover && !home.data.coverAlt) {
+  throw new Error('src/content/pages/home.md has a cover picture but no "coverAlt:" line describing it.');
+}
 
 const itch = await getLink('itch');
 const elsewhere = await Promise.all(
@@ -51,7 +57,21 @@ const sections = [
         </p>
       </div>
       <div class="hero__art">
-        <ArtSlot label="Cover art placeholder" ratio="3 / 4" />
+        {
+          cover ? (
+            <Image
+              class="hero__cover"
+              src={cover}
+              alt={home.data.coverAlt ?? ''}
+              widths={[320, 480, 640, 960]}
+              sizes="(min-width: 52rem) 26rem, 15rem"
+              loading="eager"
+              format="webp"
+            />
+          ) : (
+            <ArtSlot label="Cover art placeholder" ratio="3 / 4" />
+          )
+        }
       </div>
     </section>
 
@@ -151,6 +171,13 @@ const sections = [
     .hero__art {
       max-width: 26rem;
     }
+  }
+
+  .hero__cover {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
 
   .section-title {

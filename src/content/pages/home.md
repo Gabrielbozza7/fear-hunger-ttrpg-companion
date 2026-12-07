@@ -5,6 +5,10 @@ title: Fear & Hunger
 tagline: The unofficial tabletop roleplaying game
 # Change to false once the text below is the real pitch.
 placeholder: true
+# The cover picture on the right. Upload the image to src/assets/gallery/ first,
+# then remove the # at the start of the two lines below and fill them in.
+# cover: my-cover.jpg
+# coverAlt: A short description of the picture, for people who cannot see it.
 
 # Writing tip for the text below the dashes:
 #   Leave an EMPTY LINE between paragraphs. Lines with no empty line

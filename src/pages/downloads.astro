@@ -3,11 +3,23 @@ import DiscussLinks from '../components/DiscussLinks.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Base from '../layouts/Base.astro';
 import { inOrder } from '../lib/data';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getLink } from '../lib/links';
+import { withBase } from '../lib/url';
 
 const itch = await getLink('itch');
 const downloads = await inOrder('downloads');
 const anyPlaceholder = downloads.some((d) => d.data.placeholder);
+
+// Files hosted on this site (optional "file:" lines) must exist in public/files/.
+for (const { id, data } of downloads) {
+  if (data.file && !existsSync(join(process.cwd(), 'public', 'files', data.file))) {
+    throw new Error(
+      `Download "${id}" in src/data/downloads.yaml points to "${data.file}", but there is no file with that exact name in public/files/.`,
+    );
+  }
+}
 ---
 <Base title="Downloads" description="Rulebooks, supplements, character sheets and art for the Fear & Hunger tabletop RPG.">
   <div class="wrap">
@@ -39,9 +51,20 @@ const anyPlaceholder = downloads.some((d) => d.data.placeholder);
             {(data.format || data.size) && (
               <p class="download__meta">{[data.format, data.size].filter(Boolean).join(' · ')}</p>
             )}
-            <ExternalLink class="btn btn--primary" href={data.url ?? itch.url}>
-              Get it on itch.io
-            </ExternalLink>
+            {data.file ? (
+              <p class="actions download__actions">
+                <a class="btn btn--primary" href={withBase(`/files/${data.file}`)} download>
+                  Download
+                </a>
+                <ExternalLink class="btn" href={data.url ?? itch.url}>
+                  On itch.io
+                </ExternalLink>
+              </p>
+            ) : (
+              <ExternalLink class="btn btn--primary" href={data.url ?? itch.url}>
+                Get it on itch.io
+              </ExternalLink>
+            )}
           </li>
         ))
       }
@@ -86,5 +109,9 @@ const anyPlaceholder = downloads.some((d) => d.data.placeholder);
 
   .download .btn {
     align-self: flex-start;
+  }
+
+  .download__actions {
+    margin: 0;
   }
 </style>

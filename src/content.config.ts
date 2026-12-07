@@ -23,8 +23,18 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string().optional(),
+    /** Short summary for search engines and link previews. */
+    description: z.string().optional(),
     /** Shows a "placeholder text" notice until the real text is in. */
     placeholder: z.boolean().default(false),
+    /** Home page only: file name of the cover picture in src/assets/gallery/. */
+    cover: z.string().optional(),
+    /** Home page only: a short description of the cover picture. */
+    coverAlt: z.string().optional(),
+    /** Other pages: show a link to the page in the main menu. */
+    menu: z.boolean().default(false),
+    /** Other pages: position in the main menu, after the built-in pages. 1 comes first. */
+    menuOrder: z.number().default(100),
   }),
 });
 
@@ -40,6 +50,11 @@ const downloads = defineCollection({
     size: z.string().optional(),
     /** Where the button goes. Defaults to the itch.io page from links.yaml. */
     url: z.url().optional(),
+    /**
+     * Optional: a file in public/files/ to download straight from this site, e.g. "traits-book.pdf".
+     * Only for files the creator chooses to host here; otherwise leave it out.
+     */
+    file: z.string().optional(),
     placeholder: z.boolean().default(false),
   }),
 });
