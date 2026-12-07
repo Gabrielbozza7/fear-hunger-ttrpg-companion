@@ -83,6 +83,12 @@ a:hover {
   color: var(--on-blood);
 }
 
+/* While the content warning is waiting for an answer, keep the page itself hidden
+   (it is also covered by the dialog; this avoids a glimpse of it before the dialog opens). */
+.cw-pending body > :not(dialog) {
+  visibility: hidden;
+}
+
 /* Utilities */
 .visually-hidden {
   position: absolute !important;

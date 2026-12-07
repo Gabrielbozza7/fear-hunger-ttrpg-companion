@@ -1,0 +1,122 @@
+---
+/**
+ * First-visit content warning.
+ *
+ * - A tiny script in <head> (see Base.astro) checks whether the visitor already continued,
+ *   before anything is drawn, so returning visitors never see a flash of the warning.
+ * - First-time visitors get a native modal <dialog>: focus stays inside it and the page
+ *   behind is hidden until they continue (the button, or Escape, which dialogs always allow).
+ * - The choice is remembered in localStorage (sessionStorage as a fallback when storage is
+ *   blocked), always inside try/catch.
+ * - Without JavaScript nothing blocks the page; the footer carries a short warning instead.
+ */
+---
+<dialog class="cw" id="content-warning" aria-labelledby="cw-title" aria-describedby="cw-text">
+  <div class="cw__inner">
+    <p class="eyebrow">Before you enter</p>
+    <h2 id="cw-title">Content warning</h2>
+    <div id="cw-text">
+      <p>
+        This site is about a horror tabletop game made for adults. Its pages and artwork include violence, gore,
+        body horror, death, and themes of despair and mental illness.
+      </p>
+      <p>Continue only if you are comfortable with that.</p>
+    </div>
+    <p class="cw__actions">
+      <button type="button" class="btn btn--primary" id="cw-continue" autofocus>I understand, continue</button>
+    </p>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var KEY = 'cw-accepted';
+    var root = document.documentElement;
+    var dialog = document.getElementById('content-warning');
+    if (!dialog || !root.classList.contains('cw-pending')) return;
+
+    function remember() {
+      try {
+        localStorage.setItem(KEY, '1');
+        return;
+      } catch (e) {}
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch (e) {}
+    }
+
+    function reveal() {
+      root.classList.remove('cw-pending');
+    }
+
+    // However the warning is closed (the button, or Escape), treat it as dismissed:
+    // remember the choice and show the page. This way the page can never stay hidden
+    // behind a closed dialog.
+    dialog.addEventListener('close', function () {
+      remember();
+      reveal();
+      var main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    });
+
+    document.getElementById('cw-continue').addEventListener('click', function () {
+      dialog.close();
+    });
+
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      // Very old browsers without <dialog> support: don't block the site.
+      reveal();
+    }
+  })();
+</script>
+
+<style>
+  .cw {
+    max-width: min(34rem, calc(100vw - 2 * var(--gutter)));
+    padding: 0;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--raised), var(--surface));
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blood);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.9);
+  }
+
+  .cw::backdrop {
+    background: rgb(8 6 5 / 0.92);
+  }
+
+  .cw__inner {
+    padding: var(--space-l) var(--space-l) var(--space-m);
+  }
+
+  .cw h2 {
+    font-size: var(--step-3);
+    margin: var(--space-3xs) 0 var(--space-s);
+  }
+
+  .cw p {
+    margin: 0 0 var(--space-s);
+  }
+
+  .cw__actions {
+    margin-top: var(--space-m);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cw[open] {
+      animation: cw-fade 0.4s ease-out;
+    }
+
+    .cw[open]::backdrop {
+      animation: cw-fade 0.4s ease-out;
+    }
+  }
+
+  @keyframes cw-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

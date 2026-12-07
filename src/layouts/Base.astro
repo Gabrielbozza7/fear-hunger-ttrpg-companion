@@ -12,6 +12,7 @@ import '../styles/base.css';
 import '../styles/components.css';
 import '../styles/prose.css';
 
+import ContentWarning from '../components/ContentWarning.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { withBase } from '../lib/url';
@@ -35,6 +36,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Runs before the page is drawn: hide the page behind the content warning
+      // unless this visitor already chose to continue. Storage can throw (privacy modes), hence try/catch.
+      (function () {
+        var seen = false;
+        try {
+          seen = localStorage.getItem('cw-accepted') === '1';
+        } catch (e) {}
+        if (!seen) {
+          try {
+            seen = sessionStorage.getItem('cw-accepted') === '1';
+          } catch (e) {}
+        }
+        if (!seen) document.documentElement.classList.add('cw-pending');
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -54,5 +71,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <ContentWarning />
   </body>
 </html>
