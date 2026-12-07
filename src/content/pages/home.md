@@ -2,7 +2,7 @@
 # The big title on the home page.
 title: Fear & Hunger
 # The line under the title.
-tagline: The unofficial tabletop roleplaying game
+tagline: Brought to you by a cool Portuguese lady
 # Change to false once the text below is the real pitch.
 placeholder: false
 # The cover picture on the right. Upload the image to src/assets/gallery/ first,
